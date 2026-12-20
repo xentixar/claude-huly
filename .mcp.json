@@ -2,7 +2,10 @@
   "mcpServers": {
     "huly": {
       "command": "npx",
-      "args": ["-y", "@firfi/huly-mcp@0.57.1"],
+      "args": [
+        "-y",
+        "@firfi/huly-mcp@0.57.1"
+      ],
       "env": {
         "MCP_TRANSPORT": "stdio-resident",
         "HULY_URL": "${user_config.huly_url}",
@@ -10,7 +13,9 @@
         "HULY_TOKEN": "${user_config.huly_token}",
         "TOOLSETS": "projects,issues,comments,milestones,search,documents,activity",
         "HULY_MCP_TELEMETRY": "0",
-        "DO_NOT_TRACK": "1"
+        "DO_NOT_TRACK": "1",
+        "HULY_EMAIL": "${user_config.huly_email}",
+        "HULY_PASSWORD": "${user_config.huly_password}"
       }
     }
   }

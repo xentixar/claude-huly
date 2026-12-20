@@ -1,6 +1,6 @@
 {
   "name": "huly",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Huly project management for Claude Code: Huly MCP server plus issue-driven workflow commands (start, link PR, create issue).",
   "author": {
     "name": "xentixar"
@@ -20,9 +20,22 @@
     },
     "huly_token": {
       "type": "string",
-      "title": "Huly API token",
-      "description": "Your personal Huly API token (account settings). Never share or commit it.",
-      "required": true,
+      "title": "Huly API token (optional)",
+      "description": "Use if your Huly supports managed API tokens. Leave empty to log in with email and password instead.",
+      "required": false,
+      "sensitive": true
+    },
+    "huly_email": {
+      "type": "string",
+      "title": "Huly email (fallback)",
+      "description": "Only if you have no API token (typical for older self-hosted Huly). Use a dedicated limited account.",
+      "required": false
+    },
+    "huly_password": {
+      "type": "string",
+      "title": "Huly password (fallback)",
+      "description": "Password of that account. Stored as a sensitive value. Leave empty when using a token.",
+      "required": false,
       "sensitive": true
     }
   },

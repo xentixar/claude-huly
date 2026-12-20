@@ -16,7 +16,12 @@ Requires **Node.js 22.19+** visible to Claude Code.
 claude plugin marketplace add xentixar/claude-huly
 claude plugin install huly@huly-claude
 ```
-Claude Code asks for your Huly URL, workspace and API token. The token is stored as a sensitive value, never in project files. Change it later with `claude plugin configure huly`. Restart Claude Code, run `/mcp` to confirm `huly` is connected, then ask: "list my open Huly issues".
+Claude Code asks for your Huly URL, workspace, and either an API token **or** an email and password (see below). Secrets are stored as sensitive values, never in project files. Change it later with `claude plugin configure huly`. Restart Claude Code, run `/mcp` to confirm `huly` is connected, then ask: "list my open Huly issues".
+
+## Authentication
+- **API token (preferred):** if your Huly offers managed API tokens in account settings, create one (workspace-bound, with expiry, revocable) and enter it. Leave email and password empty.
+- **Email and password (typical for self-hosted installs without managed tokens):** leave the token empty and enter the email and password of a **dedicated, limited Huly account** (member only of the projects Claude should touch). The server uses the token if set, otherwise the email and password. Create that account by inviting a new member to your workspace with a role of USER/GUEST, not admin.
+- Either way the credential carries that account's rights, so least privilege matters more than which method you pick.
 
 ## Safety design
 - **Pinned server version** (`@firfi/huly-mcp@0.57.1`): it receives your Huly token, so upgrade deliberately (edit `.mcp.json`, read the changelog, bump the plugin version).

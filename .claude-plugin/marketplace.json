@@ -1,0 +1,13 @@
+{
+  "name": "huly-claude",
+  "owner": {
+    "name": "xentixar"
+  },
+  "plugins": [
+    {
+      "name": "huly",
+      "source": "./",
+      "description": "Huly MCP and issue-driven workflow commands for Claude Code"
+    }
+  ]
+}

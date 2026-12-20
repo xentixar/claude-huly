@@ -1,0 +1,30 @@
+{
+  "name": "huly",
+  "version": "0.1.0",
+  "description": "Huly project management for Claude Code: Huly MCP server plus issue-driven workflow commands (start, link PR, create issue).",
+  "author": {
+    "name": "xentixar"
+  },
+  "userConfig": {
+    "huly_url": {
+      "type": "string",
+      "title": "Huly URL",
+      "description": "Base URL of your Huly instance, e.g. https://huly.example.com",
+      "required": true
+    },
+    "huly_workspace": {
+      "type": "string",
+      "title": "Huly workspace",
+      "description": "Workspace identifier (the slug in your Huly URL)",
+      "required": true
+    },
+    "huly_token": {
+      "type": "string",
+      "title": "Huly API token",
+      "description": "Your personal Huly API token (account settings). Never share or commit it.",
+      "required": true,
+      "sensitive": true
+    }
+  },
+  "license": "MIT"
+}
